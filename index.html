@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <title>AMBET | Welcome</title>
+    <link href="https://db.onlinewebfonts.com/c/7d411bb0357d6fd29347455b7d207995?family=JF+Flat+Regular" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-main: #f3f4f6;
+            --surface-primary: #ffffff;
+            --surface-secondary: #f9fafb;
+            --primary-color: #007bff; /* Changed from yellow to blue */
+            --primary-gradient: linear-gradient(90deg, #00BFFF, #007bff); /* Changed from yellow to blue gradient */
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 123, 255, 0.1), 0 4px 6px -4px rgba(0, 123, 255, 0.1); /* Changed shadow color */
+            --border-radius-lg: 1rem;
+            --border-radius-md: 0.5rem;
+            --font-main: "JF Flat Regular", sans-serif;
+            --transition-duration: 0.3s;
+            --transition-timing: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- Dark Mode Enhancements --- */
+        body.dark-mode {
+            --bg-main: #0d1117; /* Darker background */
+            --surface-primary: #161b22; /* Darker surface */
+            --surface-secondary: #0d1117; /* Darker secondary surface */
+            --text-primary: #e6edf3;
+            --text-secondary: #7d8590;
+            --border-color: #30363d;
+            --primary-color: #00BFFF; /* Vibrant blue for dark mode */
+            --primary-gradient: linear-gradient(90deg, #4dabf7, #007bff); /* New blue gradient */
+            --shadow-lg: 0 10px 25px -5px rgba(0, 123, 255, 0.3); /* Blue glow shadow */
+            
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #0d1117, #010409, #0d1117, #161b22);
+            background-size: 400% 400%;
+            animation: subtle-gradient 15s ease infinite;
+        }
+
+        @keyframes subtle-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main) !important; -webkit-tap-highlight-color: transparent; }
+        *:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg-main), 0 0 0 4px var(--primary-color); }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-primary); transition: background-color 0.3s, color 0.3s; }
+        .loader-wrapper { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 5000; }
+        .loader { width: 40px; height: 40px; border: 4px solid var(--surface-secondary); border-top: 4px solid var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        main { position: relative; overflow-x: hidden; }
+        .page-wrapper { position: relative; }
+        .page { display: none; position: absolute; top: 0; left: 0; width: 100%; padding: 1.5rem; }
+        .page.active { display: block; position: relative; padding: 1.5rem; } 
+        @keyframes slideInFromRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideOutToLeft { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+        @keyframes slideInFromLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+        @keyframes slideOutToRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+        .page.slide-out-to-left { animation: slideOutToLeft var(--transition-duration) var(--transition-timing) forwards; }
+        .page.slide-in-from-right { display: block; animation: slideInFromRight var(--transition-duration) var(--transition-timing) forwards; }
+        .page.slide-out-to-right { animation: slideOutToRight var(--transition-duration) var(--transition-timing) forwards; }
+        .page.slide-in-from-left { display: block; animation: slideInFromLeft var(--transition-duration) var(--transition-timing) forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        #auth-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; padding: 2rem; animation: fadeIn 0.5s ease-out; }
+        .auth-container { width: 100%; max-width: 400px; text-align: center; }
+        .auth-logo { font-size: 36px; font-weight: bold; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .auth-container h1 { font-size: 24px; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .auth-container p { color: var(--text-secondary); margin-bottom: 2rem; }
+        .auth-toggle { display: flex; background-color: var(--surface-secondary); border-radius: var(--border-radius-md); padding: 0.25rem; margin-bottom: 1.5rem; border: 1px solid var(--border-color); }
+        .auth-toggle button { flex: 1; padding: 0.75rem; border: none; background: none; color: var(--text-secondary); font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 0.375rem; transition: all 0.3s ease; }
+        .auth-toggle button.active { background-color: var(--surface-primary); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+        .auth-form { display: none; } .auth-form.active { display: block; }
+        .form-group { margin-bottom: 1.25rem; position: relative; }
+        .form-control { width: 100%; padding: 1rem 3rem 1rem 1rem; background-color: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); color: var(--text-primary); font-size: 16px; transition: border-color 0.2s; }
+        .form-control::placeholder { color: var(--text-secondary); }
+        .form-group svg { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--text-secondary); }
+        .btn-submit { width: 100%; padding: 1rem; background: var(--primary-gradient); border: none; border-radius: var(--border-radius-md); color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: var(--shadow-md); }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); } .btn-submit:active { transform: scale(0.98); }
+        #auth-error { color: var(--danger-color); text-align: center; margin-top: 1rem; display: none; font-size: 14px; }
+        #app-container { display: none; padding-bottom: 100px; }
+        .app-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 1rem 1.5rem; background-color: var(--surface-primary); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); }
+        .app-logo-main { font-size: 22px; font-weight: bold; color: var(--text-primary); justify-self: start; }
+        .coins-display { justify-self: center; background-color: var(--surface-secondary); padding: 6px 12px; border-radius: 99px; cursor: pointer; text-align: center; transition: transform 0.2s; }
+        .coins-display:active { transform: scale(0.95); }
+        .coins-value { display: flex; align-items: center; gap: 8px; justify-content: center; }
+        .coins-value img { width: 24px; height: 24px; }
+        .coins-value .count { font-weight: 700; font-size: 16px; }
+        .usd-value { font-size: 11px; color: var(--text-secondary); font-weight: 500; margin-top: 2px; }
+        .profile-avatar-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary-color); cursor: pointer; padding: 2px; justify-self: end; transition: box-shadow 0.3s; }
+        body.dark-mode .profile-avatar-btn { box-shadow: 0 0 10px rgba(0, 123, 255, 0.5); }
+        .profile-avatar-btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .page-header { margin-bottom: 1.5rem; }
+        .page-header h1 { font-size: 28px; font-weight: 800; color: var(--text-primary); }
+        .page-header p { color: var(--text-secondary); font-size: 16px; }
+        .prediction-card { background-color: var(--surface-primary); border-radius: var(--border-radius-lg); margin-bottom: 1.5rem; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); overflow: hidden; position: relative; transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out; opacity: 0; transform: translateY(20px); animation: fadeInUp 0.5s ease-out forwards; z-index: 1; }
+        .prediction-card:active { transform: scale(0.98); box-shadow: 0 0 0 4px var(--primary-color)20; }
+        body.dark-mode .prediction-card:hover { border-color: var(--primary-color); box-shadow: 0 0 20px rgba(0, 123, 255, 0.25); transform: translateY(-5px) scale(1.02); }
+        .prediction-card .card-main { padding: 1rem 1.25rem; position: relative; display: flex; justify-content: space-between; align-items: center; }
+        .prediction-card .teams-container { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+        .prediction-card .team-row { display: flex; align-items: center; gap: 1rem; }
+        .prediction-card .team-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+        .prediction-card .team-name { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+        .prediction-card .card-footer { padding: 0.75rem 1.25rem; background-color: var(--surface-secondary); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); }
+        .prediction-card .prediction-text-wrapper { display: flex; align-items: center; gap: 8px; }
+        .prediction-card .prediction-text { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .prediction-card .prediction-logo { width: 24px; height: 24px; }
+        .prediction-card .prediction-likes { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+        .prediction-card .like-icon { width: 20px; height: 20px; stroke: var(--text-secondary); stroke-width: 2; fill: none; transition: all 0.2s ease; }
+        .prediction-card .like-icon.liked { stroke: var(--primary-color); fill: var(--primary-color); animation: like-pop 0.3s ease; }
+        @keyframes like-pop { 0% {transform: scale(1);} 50% {transform: scale(1.2);} 100% {transform: scale(1);} }
+        .prediction-card .status-badge { padding: 0.375rem 1rem; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1px solid var(--border-color); background-color: var(--surface-primary); }
+        .status-badge.pending { color: var(--text-secondary); background-color: rgba(0, 123, 255, 0.1); border-color: rgba(0, 123, 255, 0.2); }
+        .status-badge.won { color: var(--success-color); border-color: var(--success-color);}
+        .status-badge.lost { color: var(--danger-color); border-color: var(--danger-color); }
+        .prediction-card.locked > .card-footer { position: relative; }
+        .prediction-card.locked > .card-footer::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(22, 27, 34, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 1; }
+        .like-animation { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); color: var(--primary-color); opacity: 0; z-index: 10; pointer-events: none; }
+        @keyframes like-burst { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; } 50% { transform: translate(-50%, -60%) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -70%) scale(1.5); opacity: 0; } }
+        .skeleton-card { background-color: var(--surface-primary); border-radius: var(--border-radius-lg); margin-bottom: 1.5rem; border: 1px solid var(--border-color); overflow: hidden; }
+        .skeleton-main { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .skeleton-team-row { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; }
+        .skeleton-logo { width: 32px; height: 32px; border-radius: 6px; }
+        .skeleton-name { height: 16px; width: 120px; border-radius: 4px; }
+        .skeleton-footer { padding: 0.75rem 1.25rem; background-color: var(--surface-secondary); display: flex; justify-content: space-between; align-items: center; }
+        .skeleton-footer .left, .skeleton-footer .right { height: 20px; width: 60px; border-radius: 4px;}
+        .skeleton-item { background-color: var(--border-color); opacity: 0.6; border-radius: 4px; animation: shimmer 1.5s infinite linear; }
+        @keyframes shimmer { 0% { background-position: -468px 0; } 100% { background-position: 468px 0; } }
+        .skeleton-item { animation: shimmer 2s infinite; background: linear-gradient(to right, var(--border-color) 8%, #e0e0e0 18%, var(--border-color) 33%); background-size: 1000px 100%; }
+        body.dark-mode .skeleton-item { background: linear-gradient(to right, var(--border-color) 8%, #30363d 18%, var(--border-color) 33%); background-size: 1000px 100%; }
+        .empty-state { text-align: center; padding: 4rem 2rem; }
+        .empty-state-icon { color: var(--border-color); margin-bottom: 1.5rem; }
+        .empty-state h3 { font-size: 18px; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .empty-state p { font-size: 14px; color: var(--text-secondary); max-width: 250px; margin: 0 auto; line-height: 1.6; }
+        .bottom-nav { position: fixed; bottom: 1rem; left: 1rem; right: 1rem; max-width: 500px; margin: 0 auto; background-color: rgba(255, 255, 255, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 9999px; display: flex; z-index: 1000; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15); padding: 0.5rem; }
+        body.dark-mode .bottom-nav { background-color: rgba(22, 27, 34, 0.7); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
+        .nav-item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.5rem 0; color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease-in-out; border-radius: 9999px; }
+        .nav-item.active { color: var(--primary-color); background-color: rgba(0, 123, 255, 0.1); }
+        .nav-item:active { transform: scale(0.92); }
+        .nav-item.nav-item-center { transform: translateY(-15px); background: var(--primary-gradient); color: white; border-radius: 50%; width: 60px; height: 60px; flex-shrink: 0; margin: -10px 5px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .nav-item.nav-item-center.active { box-shadow: 0 0 0 4px var(--bg-main), 0 0 0 6px var(--primary-color); }
+        body.dark-mode .nav-item.nav-item-center.active { box-shadow: 0 0 0 4px var(--bg-main), 0 0 0 6px var(--primary-color), 0 0 20px 5px rgba(0, 123, 255, 0.5); }
+        .nav-item svg { width: 24px; height: 24px; margin-bottom: 2px; }
+        .nav-item.nav-item-center svg { margin-bottom: 0; width: 32px; height: 32px; }
+        .nav-label { font-size: 11px; font-weight: 600; }
+        .notification-badge { position: absolute; top: 4px; right: calc(50% - 25px); width: 18px; height: 18px; background-color: var(--danger-color); color: white; border-radius: 50%; font-size: 10px; font-weight: bold; display: none; align-items: center; justify-content: center; border: 2px solid var(--surface-primary); }
+        .notification-badge.show { display: flex; }
+        .profile-header { text-align: center; margin-bottom: 2rem; }
+        .profile-avatar-wrapper { position: relative; display: inline-block; cursor: pointer; margin-bottom: 1rem; }
+        #profile-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface-primary); box-shadow: var(--shadow-lg); }
+        #profile-avatar.uploading { opacity: 0.5; }
+        .profile-avatar-wrapper::after { content: '✏️'; position: absolute; bottom: 0; right: 0; background: var(--primary-color); color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--surface-primary); }
+        #profile-name { font-size: 24px; font-weight: 700; color: var(--text-primary); }
+        .info-card { background-color: var(--surface-primary); border-radius: var(--border-radius-lg); padding: 1rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); }
+        .info-card h3 { font-size: 16px; color: var(--text-primary); margin-bottom: 1rem; font-weight: 600; padding: 0 0.5rem; }
+        .user-id-wrapper { display: flex; align-items: center; justify-content: space-between; background-color: var(--surface-secondary); padding: 0.75rem 1rem; border-radius: var(--border-radius-md); }
+        #user-id { font-family: monospace; font-size: 16px; color: var(--text-primary); }
+        #copy-id-btn { background: none; border: none; cursor: pointer; padding: 0.5rem; border-radius: 50%; }
+        #copy-id-btn:hover { background-color: rgba(0,0,0,0.05); } body.dark-mode #copy-id-btn:hover { background-color: rgba(255,255,255,0.05); }
+        #copy-id-btn svg { width: 20px; height: 20px; color: var(--text-secondary); }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0.5rem; }
+        .setting-label { font-size: 16px; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--surface-secondary); border: 1px solid var(--border-color); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: var(--shadow-sm); }
+        body.dark-mode .slider:before { background-color: #0d1117; }
+        input:checked + .slider { background-color: var(--primary-color); border-color: var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .logout-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 1rem; background: var(--danger-color); border: none; border-radius: var(--border-radius-md); color: white; font-size: 16px; font-weight: bold; cursor: pointer; }
+        #toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: #374151; color: white; padding: 1rem 1.5rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-lg); font-size: 14px; font-weight: 600; z-index: 4000; transition: bottom 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        #toast.show { bottom: 100px; }
+        .modal { position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; }
+        .modal-content { background-color: var(--surface-primary); overflow: hidden; border-radius: var(--border-radius-lg); width: 90%; max-width: 380px; animation: fadeInScale 0.4s ease-out; }
+        .modal-content h2 { font-size: 22px; font-weight: 700; color: var(--text-primary); padding: 0 1.5rem; margin-bottom: 0.75rem; }
+        .modal-content p { padding: 0 1.5rem; line-height: 1.6; color: var(--text-secondary); font-size: 15px; margin-bottom: 2rem; }
+        .modal-content .btn-group { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 1.5rem 2rem; }
+        .btn { width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0.875rem; font-size: 16px; border-radius: var(--border-radius-md); font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+        .btn:active { transform: scale(0.98); }
+        .btn.btn-primary { background: var(--primary-gradient); color: white; box-shadow: 0 4px 14px 0 rgba(0, 123, 255, 0.3); }
+        .btn.btn-primary:hover { box-shadow: 0 6px 20px 0 rgba(0, 123, 255, 0.4); }
+        .btn.btn-secondary { background-color: var(--surface-secondary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn.btn-secondary:hover { background-color: var(--surface-primary); }
+        .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+        #reward-message { font-size: 18px; font-weight: bold; color: var(--success-color); margin-bottom: 1rem; }
+        .notification-card { display: flex; align-items: flex-start; gap: 1rem; background-color: var(--surface-primary); padding: 1rem; border-radius: var(--border-radius-lg); margin-bottom: 1rem; border: 1px solid var(--border-color); }
+        .notification-card .unread-dot { width: 8px; height: 8px; background-color: var(--info-color); border-radius: 50%; flex-shrink: 0; margin-top: 8px; opacity: 0; transition: opacity 0.3s; }
+        .notification-card.unread .unread-dot { opacity: 1; }
+        .notification-icon { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .notification-content { flex-grow: 1; }
+        .notification-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+        .notification-header h3 { font-size: 16px; color: var(--text-primary); font-weight: 600; }
+        .notification-header .timestamp { font-size: 12px; color: var(--text-secondary); }
+        .notification-content p { font-size: 14px; margin: 0; color: var(--text-secondary); line-height: 1.5; }
+        #promo-modal .modal-content { padding: 0; text-align: center; }
+        #promo-modal .promo-image-wrapper { width: 120px; height: 120px; margin: 2rem auto 1rem; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 4px solid var(--surface-primary); }
+        #promo-modal .promo-image { width: 100%; height: 100%; object-fit: cover; }
+        #promo-modal h2 { margin-top: 0; }
+        .btn-promo-code { display: flex; justify-content: center; align-items: center; gap: 10px; background-color: var(--surface-secondary); border: 2px dashed var(--border-color); color: var(--text-primary); font-family: 'Courier New', Courier, monospace; font-size: 1.25rem; letter-spacing: 3px; font-weight: bold; }
+        .btn-promo-code svg { width: 20px; height: 20px; color: var(--text-secondary); }
+        .btn-promo-code:hover { background-color: var(--surface-primary); }
+        #premium-unlock-modal .modal-content { padding: 0; text-align: center; }
+        #premium-unlock-modal .modal-header { position: relative; padding: 2.5rem 0 1.5rem; background: var(--primary-gradient); border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+        #premium-unlock-modal .app-icon-wrapper { width: 80px; height: 80px; margin: 0 auto; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 4px solid var(--surface-primary); position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%); }
+        #premium-unlock-modal .app-icon { width: 100%; height: 100%; object-fit: cover; }
+        #premium-unlock-modal .modal-body { padding: 4rem 1.5rem 1rem; }
+        #premium-unlock-modal h2 { font-size: 24px; }
+        #premium-unlock-modal p { margin-bottom: 1.5rem; }
+        #premium-unlock-modal .btn-group { padding: 0 1.5rem 2rem; }
+        #premium-unlock-modal .btn svg { width: 20px; height: 20px; }
+        .betting-card { background-color: var(--surface-primary); border-radius: var(--border-radius-lg); margin-bottom: 1.5rem; box-shadow: var(--shadow-md); border: 1px solid var(--border-color); overflow: hidden; opacity: 0; transform: translateY(20px); animation: fadeInUp 0.5s ease-out forwards; }
+        .betting-card-header { padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; background-color: var(--surface-secondary); border-bottom: 1px solid var(--border-color); }
+        .betting-card-header span { font-size: 12px; color: var(--text-secondary); }
+        .betting-card-main { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 1rem; }
+        .bet-team { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; width: 80px; }
+        .bet-team img { width: 48px; height: 48px; object-fit: contain; }
+        .bet-team span { font-weight: 600; font-size: 14px; }
+        .bet-vs { font-size: 14px; color: var(--text-secondary); }
+        .betting-card-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background-color: var(--border-color); }
+        .bet-option { background-color: var(--surface-primary); padding: 1rem 0.5rem; text-align: center; cursor: pointer; transition: background-color 0.2s; }
+        .bet-option:hover { background-color: var(--surface-secondary); }
+        .bet-option .outcome { font-size: 14px; color: var(--text-secondary); }
+        .bet-option .odds { font-size: 18px; font-weight: 700; color: var(--primary-color); }
+        .bet-option.placed { background: var(--primary-gradient); }
+        .bet-option.placed .odds, .bet-option.placed .outcome { color: white; }
+        
+        /* --- Dark Mode Specific Styles --- */
+        body.dark-mode .btn-submit,
+        body.dark-mode .btn.btn-primary { 
+            color: white; 
+            box-shadow: 0 4px 14px 0 rgba(0, 123, 255, 0.35);
+        }
+        body.dark-mode .btn-submit:hover,
+        body.dark-mode .btn.btn-primary:hover { 
+            box-shadow: 0 6px 20px 0 rgba(0, 123, 255, 0.45);
+        }
+        body.dark-mode .nav-item.active { 
+            color: var(--primary-color); 
+            background-color: rgba(0, 123, 255, 0.15);
+            text-shadow: 0 0 8px var(--primary-color);
+        }
+        body.dark-mode .nav-item.nav-item-center { 
+            color: white; 
+        }
+        body.dark-mode .status-badge.pending { 
+            color: var(--primary-color); 
+            background-color: rgba(0, 123, 255, 0.1); 
+            border-color: rgba(0, 123, 255, 0.2); 
+        }
+        body.dark-mode .prediction-card .like-icon.liked { 
+            stroke: var(--primary-color); 
+            fill: var(--primary-color); 
+            filter: drop-shadow(0 0 5px var(--primary-color));
+        }
+
+    </style>
+</head>
+<body>
+    <div class="loader-wrapper" id="page-loader"><div class="loader"></div></div>
+    <div id="toast"></div>
+
+    <div id="auth-screen">
+        <div class="auth-container">
+            <div class="auth-logo">AMBET</div>
+            <h1>مرحباً بعودتك!</h1>
+            <p>سجل دخولك للمتابعة أو أنشئ حساباً جديداً.</p>
+            <div class="auth-toggle">
+                <button id="show-login-btn" class="active">تسجيل الدخول</button>
+                <button id="show-register-btn">إنشاء حساب</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <div class="form-group"><input type="email" id="login-email" class="form-control" placeholder="البريد الإلكتروني" required><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" ></path></svg></div>
+                <div class="form-group"><input type="password" id="login-password" class="form-control" placeholder="كلمة المرور" required><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" ></path></svg></div>
+                <button type="submit" class="btn-submit">دخول</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="form-group"><input type="text" id="register-username" class="form-control" placeholder="اسم المستخدم" required><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" ></path></svg></div>
+                <div class="form-group"><input type="email" id="register-email" class="form-control" placeholder="البريد الإلكتروني" required><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" ></path></svg></div>
+                <div class="form-group"><input type="password" id="register-password" class="form-control" placeholder="كلمة المرور" required><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" ></path></svg></div>
+                <button type="submit" class="btn-submit">إنشاء حساب</button>
+            </form>
+            <p id="auth-error"></p>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <header class="app-header">
+            <div class="app-logo-main">AMBET</div>
+            <div class="coins-display">
+                <div class="coins-value">
+                    <img src="https://www2.0zz0.com/2025/10/10/18/808767926.png" alt="coin">
+                    <span id="user-coins" class="count">0</span>
+                </div>
+                <div id="usd-value" class="usd-value">≈ $0.00</div>
+            </div>
+            <a href="#" class="profile-avatar-btn" data-page="profile-page" data-index="4">
+                <img id="header-avatar" src="https://www2.0zz0.com/2025/10/10/13/946277941.png" alt="Avatar">
+            </a>
+        </header>
+
+        <main class="page-wrapper">
+            <div id="home-page" class="page active" data-index="0">
+                <div class="page-header">
+                    <h1>التوقعات الحالية</h1>
+                    <p>هنا تجد آخر التوقعات المتاحة لك.</p>
+                </div>
+                <div id="predictions-list"></div>
+            </div>
+            <div id="results-page" class="page" data-index="1">
+                <div class="page-header">
+                    <h1>النتائج السابقة</h1>
+                    <p>استعرض نتائج التوقعات المنتهية.</p>
+                </div>
+                <div id="results-list"></div>
+            </div>
+            
+            <div id="betting-page" class="page" data-index="2">
+                <div class="page-header">
+                    <h1>راهن الآن</h1>
+                    <p>اختر مباراة وراهن بالكوينز على النتيجة التي تتوقعها.</p>
+                </div>
+                <div id="betting-list"></div>
+            </div>
+
+            <div id="notifications-page" class="page" data-index="3">
+                 <div class="page-header">
+                    <h1>مركز الإشعارات</h1>
+                    <p>تابع آخر الأخبار والتنبيهات.</p>
+                </div>
+                <div id="notifications-list"></div>
+            </div>
+            <div id="profile-page" class="page" data-index="4">
+                <div class="profile-header">
+                    <div class="profile-avatar-wrapper">
+                        <img id="profile-avatar" src="https://www2.0zz0.com/2025/10/10/13/946277941.png">
+                        <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                    </div>
+                    <h2 id="profile-name">...</h2>
+                </div>
+                <div class="info-card">
+                    <h3>معرف المستخدم</h3>
+                    <div class="user-id-wrapper">
+                        <span id="user-id">...</span>
+                        <button id="copy-id-btn" title="نسخ المعرف">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" ></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3>الإعدادات</h3>
+                    <div class="setting-item">
+                        <span class="setting-label">الوضع المظلم</span>
+                        <label class="switch">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px; height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" ></path></svg><span>تسجيل الخروج</span></button>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="home-page" data-index="0"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" ></path></svg><span class="nav-label">الرئيسية</span></div>
+            <div class="nav-item" data-page="results-page" data-index="1"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" ></path></svg><span class="nav-label">النتائج</span></div>
+            <div class="nav-item nav-item-center" data-page="betting-page" data-index="2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" ></path><path d="M12 11.5c-0.83 0-1.5 0.67-1.5 1.5s0.67 1.5 1.5 1.5 1.5-0.67 1.5-1.5-0.67-1.5-1.5-1.5zm0-3c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></svg></div>
+            <div class="nav-item" data-page="notifications-page" data-index="3"><span class="notification-badge"></span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" ></path></svg><span class="nav-label">الإشعارات</span></div>
+            <div class="nav-item" data-page="profile-page" data-index="4"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" ></path></svg><span class="nav-label">حسابي</span></div>
+        </nav>
+    </div>
+
+    <!-- Modals and Scripts remain the same -->
+    <div id="promo-modal" class="modal">
+        <div class="modal-content">
+            <div class="promo-image-wrapper">
+                <img src="https://www2.0zz0.com/2025/10/23/18/804754988.jpeg" alt="MELBET Bonus" class="promo-image">
+            </div>
+            <h2>🎉 مكافأة حصرية!</h2>
+            <p>💰 إحصل على مكافآة أول إيداع في منصة MELBET تصل الى 300 دولار على أول إيداع عند التسجيل بالكود برومو اسفله 🚀</p>
+            <div class="btn-group">
+                <button id="copy-promo-btn" class="btn btn-promo-code">
+                    <span>BROAM1</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"></path></svg>
+                </button>
+                <a href="https://melbet.com" target="_blank" class="btn btn-primary">الدخول للموقع MELBET</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="gift-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <img src="https://www2.0zz0.com/2025/10/10/18/808767926.png" alt="Gift Coin" style="width: 80px; height: 80px; margin: 2rem auto 1.5rem;">
+            <h2>هديتك اليومية</h2>
+            <p id="gift-message">اضغط على الزر للحصول على هديتك من النقاط!</p>
+            <p id="reward-message" style="display: none;"></p>
+            <div class="btn-group">
+                <button id="claim-gift-btn" class="btn btn-primary">الحصول على الهدية</button>
+                <button id="close-gift-btn" class="btn btn-secondary">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="premium-unlock-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="app-icon-wrapper">
+                    <img src="https://www2.0zz0.com/2025/10/20/16/225686094.png" alt="App Icon" class="app-icon">
+                </div>
+            </div>
+            <div class="modal-body">
+                <h2>🔒 محتوى حصري</h2>
+                <p>هذا التوقع متاح للأعضاء المميزين. سجل الآن أو افتحه باستخدام الكوينز.</p>
+                <p>رصيدك الحالي: <strong id="premium-modal-coins">0</strong></p>
+            </div>
+            <div class="btn-group">
+                <a href="https://melbet.com" target="_blank" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" ></path></svg>
+                    <span>تسجيل بالكود برومو</span>
+                </a>
+                <button id="confirm-premium-unlock-btn" class="btn btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 3a9 9 0 11-18 0 9 9 0 0118 0z" ></path></svg>
+                    <span>شراء التوقع (600 كوينز)</span>
+                </button>
+                 <button id="cancel-premium-unlock-btn" class="btn" style="background-color: transparent; border: none; color: var(--text-secondary);">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="place-bet-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0;">
+                <h2 id="place-bet-title" style="margin-bottom: 0;"></h2>
+            </div>
+            <p id="place-bet-choice" style="font-weight: bold; color: var(--primary-color); font-size: 1.1rem; margin-bottom: 1rem;"></p>
+            <div class="form-group" style="padding: 0 1.5rem;">
+                <label for="bet-amount" style="text-align: right; margin-bottom: 0.5rem;">أدخل مبلغ الرهان</label>
+                <input type="number" id="bet-amount" class="form-control" placeholder="100" style="text-align: center; font-size: 1.5rem;">
+            </div>
+            <p style="margin-top: 1rem;">الأرباح المحتملة: <strong id="potential-winnings" style="color: var(--success-color);">0</strong> كوينز</p>
+            <div class="btn-group">
+                <button id="confirm-bet-btn" class="btn btn-primary">تأكيد الرهان</button>
+                <button id="cancel-bet-btn" class="btn btn-secondary">إلغاء</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTheme();
+
+            const firebaseConfig = { apiKey: "AIzaSyAM6DovW1mKh70Xc7qwXjoqe1a7Js0bzY4", authDomain: "ambet7-a477b.firebaseapp.com", projectId: "ambet7-a477b", storageBucket: "ambet7-a477b.appspot.com", messagingSenderId: "819963769399", appId: "1:819963769399:web:c97f652cb7b550213085b2", databaseURL: "https://ambet7-a477b-default-rtdb.firebaseio.com" };
+            firebase.initializeApp(firebaseConfig);
+            const auth = firebase.auth();
+            const db = firebase.firestore();
+            const storage = firebase.storage();
+            const rtdb = firebase.database(); 
+            
+            const authScreen = document.getElementById('auth-screen');
+            const appContainer = document.getElementById('app-container');
+            const loader = document.getElementById('page-loader');
+
+            const loginForm = document.getElementById('login-form'), registerForm = document.getElementById('register-form');
+            const authError = document.getElementById('auth-error'), showLoginBtn = document.getElementById('show-login-btn'), showRegisterBtn = document.getElementById('show-register-btn');
+
+            showLoginBtn.addEventListener('click', () => { loginForm.classList.add('active'); registerForm.classList.remove('active'); showLoginBtn.classList.add('active'); showRegisterBtn.classList.remove('active'); });
+            showRegisterBtn.addEventListener('click', () => { loginForm.classList.remove('active'); registerForm.classList.add('active'); showLoginBtn.classList.remove('active'); showRegisterBtn.classList.add('active'); });
+
+            loginForm.addEventListener('submit', e => { e.preventDefault(); loader.style.display = 'flex'; auth.signInWithEmailAndPassword(loginForm['login-email'].value, loginForm['login-password'].value).catch(err => { authError.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة."; authError.style.display = 'block'; }).finally(() => loader.style.display = 'none'); });
+            registerForm.addEventListener('submit', e => { e.preventDefault(); loader.style.display = 'flex'; const username = registerForm['register-username'].value, email = registerForm['register-email'].value, password = registerForm['register-password'].value; auth.createUserWithEmailAndPassword(email, password).then(cred => { const displayId = Math.floor(100000000 + Math.random() * 900000000); return db.collection('users').doc(cred.user.uid).set({ username, email, displayId, createdAt: firebase.firestore.FieldValue.serverTimestamp(), avatarUrl: `https://www2.0zz0.com/2025/10/10/13/946277941.png`, coins: 100, stats: { won: 0, lost: 0 }, lastGiftClaimed: null, isBannedFromChat: false, unlockedPredictions: [], placedBets: {} }); }).catch(err => { authError.textContent = "حدث خطأ: " + err.message; authError.style.display = 'block'; }).finally(() => loader.style.display = 'none'); });
+            
+            let unsubscribeListeners = [];
+            let currentUserData = null; 
+
+            auth.onAuthStateChanged(user => {
+                unsubscribeListeners.forEach(unsub => unsub());
+                unsubscribeListeners = [];
+                if (user) {
+                    const userStatusDatabaseRef = rtdb.ref('/status/' + user.uid);
+                    const isOfflineForDatabase = { state: 'offline', last_changed: firebase.database.ServerValue.TIMESTAMP };
+                    const isOnlineForDatabase = { state: 'online', last_changed: firebase.database.ServerValue.TIMESTAMP };
+                    rtdb.ref('.info/connected').on('value', (snapshot) => {
+                        if (snapshot.val() === false) { return; };
+                        userStatusDatabaseRef.onDisconnect().set(isOfflineForDatabase).then(() => { userStatusDatabaseRef.set(isOnlineForDatabase); });
+                    });
+
+                    authScreen.style.display = 'none'; 
+                    appContainer.style.display = 'block';
+                    initializeApp(user);
+                    handlePromoPopup(user.uid);
+                } else {
+                    authScreen.style.display = 'flex'; 
+                    appContainer.style.display = 'none';
+                }
+            });
+
+            function initializeApp(user) {
+                renderSkeletons(document.getElementById('predictions-list'));
+                renderSkeletons(document.getElementById('results-list'));
+                renderSkeletons(document.getElementById('betting-list'));
+
+                const unsubUser = db.collection('users').doc(user.uid).onSnapshot(doc => {
+                    if (doc.exists) {
+                        const oldData = currentUserData;
+                        currentUserData = doc.data();
+                        
+                        document.getElementById('header-avatar').src = currentUserData.avatarUrl || 'https://www2.0zz0.com/2025/10/10/13/946277941.png';
+                        document.getElementById('profile-avatar').src = currentUserData.avatarUrl || 'https://www2.0zz0.com/2025/10/10/13/946277941.png';
+                        document.getElementById('profile-name').textContent = currentUserData.username;
+                        document.getElementById('user-id').textContent = currentUserData.displayId;
+                        
+                        const oldCoins = oldData ? (oldData.coins || 0) : (currentUserData.coins || 0);
+                        animateValue(document.getElementById('user-coins'), oldCoins, currentUserData.coins || 0, 1000);
+                        
+                        if (window.cachedPredictions) {
+                            renderPredictions(document.getElementById('predictions-list'), Object.values(window.cachedPredictions).filter(p => p.status === 'pending'), "لا توجد توقعات حالية", "لا يوجد توقعات متاحة في الوقت الحالي.", user.uid);
+                            renderBettingOpportunities(document.getElementById('betting-list'), Object.values(window.cachedPredictions).filter(p => p.isBettingEnabled && p.status === 'pending'), "لا توجد رهانات متاحة", "ترقب المباريات القادمة للمراهنة عليها.");
+                        }
+                    }
+                });
+                const unsubPredictions = db.collection('predictions').orderBy('date', 'desc').onSnapshot(snapshot => {
+                    window.cachedPredictions = {};
+                    const allPredictions = snapshot.docs.map(doc => {
+                        const data = { id: doc.id, ...doc.data() };
+                        window.cachedPredictions[doc.id] = data;
+                        return data;
+                    });
+                    const pending = allPredictions.filter(p => p.status === 'pending');
+                    const finished = allPredictions.filter(p => p.status !== 'pending');
+                    const bettingOpportunities = pending.filter(p => p.isBettingEnabled);
+                    
+                    renderPredictions(document.getElementById('predictions-list'), pending, "لا توجد توقعات حالية", "لا يوجد توقعات متاحة في الوقت الحالي.", user.uid);
+                    renderPredictions(document.getElementById('results-list'), finished, "لا توجد نتائج سابقة", "لم تنتهِ أي من توقعاتك بعد.", user.uid);
+                    renderBettingOpportunities(document.getElementById('betting-list'), bettingOpportunities, "لا توجد رهانات متاحة", "ترقب المباريات القادمة للمراهنة عليها.");
+                });
+                const unsubNotifications = db.collection('notifications').orderBy('timestamp', 'desc').onSnapshot(snapshot => {
+                    const notifications = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderNotifications(document.getElementById('notifications-list'), notifications);
+                    updateNotificationBadge(notifications);
+                });
+
+                unsubscribeListeners.push(unsubUser, unsubPredictions, unsubNotifications);
+                setupProfilePage(user);
+                setupGiftModal(user);
+                setupPremiumUnlockModal(user);
+                setupPlaceBetModal(user);
+            }
+            
+            function animateValue(element, start, end, duration) {
+                if (start === end) { element.innerHTML = end; updateUsdValue(end); return; }
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const currentVal = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = currentVal;
+                    if (progress < 1) { window.requestAnimationFrame(step); } else { element.innerHTML = end; updateUsdValue(end); }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            function updateUsdValue(coins) {
+                const usdValue = (coins * 0.0008).toFixed(4);
+                document.getElementById('usd-value').textContent = `≈ $${usdValue}`;
+            }
+
+            function renderSkeletons(container) {
+                if (!container) return;
+                let skeletons = '';
+                for (let i = 0; i < 3; i++) {
+                    skeletons += `<div class="skeleton-card"><div class="skeleton-main"><div class="skeleton-team-row"><div class="skeleton-name skeleton-item"></div><div class="skeleton-logo skeleton-item"></div></div><div class="skeleton-team-row"><div class="skeleton-name skeleton-item"></div><div class="skeleton-logo skeleton-item"></div></div></div><div class="skeleton-footer"><div class="left skeleton-item"></div><div class="right skeleton-item"></div></div></div>`;
+                }
+                container.innerHTML = skeletons;
+            }
+
+            function renderEmptyState(container, title, message) {
+                if (!container) return;
+                container.innerHTML = `<div class="empty-state"><svg class="empty-state-icon" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg><h3>${title}</h3><p>${message}</p></div>`;
+            }
+            
+            function renderPredictions(container, predictions, emptyTitle, emptyMessage, currentUserId) { 
+                if (!container || !currentUserData) return;
+                if (!predictions.length) { renderEmptyState(container, emptyTitle, emptyMessage); return; } 
+                container.innerHTML = predictions.map((p, index) => createPredictionCardHTML(p, index, currentUserId)).join('');
+            }
+            
+            function createPredictionCardHTML(p, index, currentUserId) { 
+                let status = p.status;
+                if (p.isBettingEnabled && currentUserData?.placedBets?.[p.id]) {
+                    status = currentUserData.placedBets[p.id].status || p.status;
+                }
+                const statusText = status === 'pending' ? 'قيد الانتظار' : status === 'won' ? 'فوز' : status === 'lost' ? 'خسارة' : 'منتهية';
+                
+                const hasLiked = p.likes && p.likes.includes(currentUserId);
+                
+                const isPremium = p.isPremium === true;
+                const isUnlocked = currentUserData?.unlockedPredictions?.includes(p.id);
+                const isLocked = isPremium && !isUnlocked;
+                
+                const predictionContent = isLocked ? 'توقع مميز ✨' : (p.prediction_text || 'راهن لترى التوقع');
+
+                return `
+                <div class="prediction-card ${isLocked ? 'locked' : ''}" style="animation-delay: ${index * 100}ms" data-id="${p.id}">
+                    <div class="card-main">
+                        <div class="teams-container">
+                            <div class="team-row"><img src="${p.teamA.logo}" class="team-logo"><span class="team-name">${p.teamA.name}</span></div>
+                             <div class="team-row"><img src="${p.teamB.logo}" class="team-logo"><span class="team-name">${p.teamB.name}</span></div>
+                        </div>
+                        <div class="status-badge ${status}">${statusText}</div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="prediction-text-wrapper"><img src="https://www2.0zz0.com/2025/10/20/16/225686094.png" class="prediction-logo"><span class="prediction-text">${predictionContent}</span></div>
+                        <div class="prediction-likes"><svg class="like-icon ${hasLiked ? 'liked' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg><span>${p.likeCount || 0}</span></div>
+                    </div>
+                    <svg class="like-animation" width="80" height="80" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+                </div>`; 
+            }
+
+            function handleLikeTransaction(predictionId) {
+                const currentUser = auth.currentUser; if (!currentUser) return;
+                const predictionRef = db.collection("predictions").doc(predictionId);
+                db.runTransaction((transaction) => {
+                    return transaction.get(predictionRef).then((doc) => {
+                        if (!doc.exists) { throw "Prediction does not exist!"; }
+                        let newLikes = doc.data().likes || [];
+                        const userHasLiked = newLikes.includes(currentUser.uid);
+                        if (userHasLiked) { transaction.update(predictionRef, { likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid), likeCount: firebase.firestore.FieldValue.increment(-1) }); } 
+                        else { transaction.update(predictionRef, { likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid), likeCount: firebase.firestore.FieldValue.increment(1) }); }
+                    });
+                }).catch(error => console.error("Like transaction failed: ", error));
+            }
+
+            document.querySelector('main').addEventListener('dblclick', (e) => {
+                const card = e.target.closest('.prediction-card:not(.locked)');
+                if (card) {
+                    const predictionId = card.dataset.id;
+                    handleLikeTransaction(predictionId);
+                    const likeAnimation = card.querySelector('.like-animation');
+                    if (likeAnimation) { likeAnimation.style.animation = 'none'; void likeAnimation.offsetWidth; likeAnimation.style.animation = 'like-burst 0.6s ease-out'; }
+                }
+            });
+
+            function renderNotifications(container, notifications) {
+                if (!container) return;
+                if (!notifications.length) { renderEmptyState(container, "لا توجد إشعارات", "سنعلمك عند وصول أي جديد."); return; }
+                const lastVisit = localStorage.getItem('lastNotificationVisit');
+                container.innerHTML = notifications.map(n => {
+                    const isUnread = lastVisit ? (n.timestamp && n.timestamp.toDate().toISOString() > lastVisit) : true;
+                    return createNotificationHTML(n, isUnread);
+                }).join('');
+            }
+
+            function createNotificationHTML(n, isUnread) {
+                const defaultIcon = 'https://www.gstatic.com/mobilesdk/160503_mobilesdk/logo/2x/firebase_28.png';
+                const time = n.timestamp ? timeAgo(n.timestamp.toDate()) : '';
+                return `
+                <div class="notification-card ${isUnread ? 'unread' : ''}">
+                    <img src="${n.iconUrl || defaultIcon}" class="notification-icon" alt="icon">
+                    <div class="notification-content">
+                        <div class="notification-header">
+                            <h3>${n.title}</h3>
+                            <span class="timestamp">${time}</span>
+                        </div>
+                        <p>${n.body}</p>
+                    </div>
+                    <div class="unread-dot"></div>
+                </div>`;
+            }
+
+            function timeAgo(date) {
+                const seconds = Math.floor((new Date() - date) / 1000);
+                let interval = seconds / 31536000; if (interval > 1) return `منذ ${Math.floor(interval)} سنة`;
+                interval = seconds / 2592000; if (interval > 1) return `منذ ${Math.floor(interval)} شهر`;
+                interval = seconds / 86400; if (interval > 1) return `منذ ${Math.floor(interval)} يوم`;
+                interval = seconds / 3600; if (interval > 1) return `منذ ${Math.floor(interval)} ساعة`;
+                interval = seconds / 60; if (interval > 1) return `منذ ${Math.floor(interval)} دقيقة`;
+                return "الآن";
+            }
+
+            function updateNotificationBadge(notifications) {
+                const lastVisit = localStorage.getItem('lastNotificationVisit');
+                const newNotificationsCount = lastVisit ? notifications.filter(n => n.timestamp && n.timestamp.toDate().toISOString() > lastVisit).length : notifications.length;
+                const badge = document.querySelector('.notification-badge');
+                if (badge) {
+                    if (newNotificationsCount > 0) { badge.textContent = newNotificationsCount > 9 ? '9+' : newNotificationsCount; badge.classList.add('show'); } 
+                    else { badge.classList.remove('show'); }
+                }
+            }
+
+            const navItems = document.querySelectorAll('.nav-item, .profile-avatar-btn');
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const currentPage = document.querySelector('.page.active');
+                    const nextPage = document.getElementById(item.dataset.page);
+                    if (!nextPage || currentPage === nextPage) return;
+                    const currentIndex = parseInt(currentPage.dataset.index), nextIndex = parseInt(item.dataset.index || item.closest('.nav-item').dataset.index);
+                    document.querySelector('.nav-item.active')?.classList.remove('active');
+                    document.querySelector(`.nav-item[data-page="${item.dataset.page}"]`)?.classList.add('active');
+                    if (nextIndex > currentIndex) { currentPage.classList.add('slide-out-to-left'); nextPage.classList.add('slide-in-from-right'); } 
+                    else { currentPage.classList.add('slide-out-to-right'); nextPage.classList.add('slide-in-from-left'); }
+                    setTimeout(() => {
+                        currentPage.classList.remove('active', 'slide-out-to-left', 'slide-out-to-right');
+                        nextPage.classList.add('active');
+                        nextPage.classList.remove('slide-in-from-left', 'slide-in-from-right');
+                        if (item.dataset.page === 'notifications-page') {
+                            localStorage.setItem('lastNotificationVisit', new Date().toISOString());
+                            updateNotificationBadge([]);
+                            document.querySelectorAll('.notification-card.unread').forEach(card => card.classList.remove('unread'));
+                        }
+                    }, 300);
+                });
+            });
+
+            function showToast(message) { const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); }, 3000); }
+            
+            function setupProfilePage(user) {
+                document.getElementById('logout-btn').onclick = () => auth.signOut();
+                const avatarWrapper = document.querySelector('.profile-avatar-wrapper'), avatarUploadInput = document.getElementById('avatar-upload'), profileAvatar = document.getElementById('profile-avatar'), copyIdBtn = document.getElementById('copy-id-btn');
+                avatarWrapper.onclick = () => avatarUploadInput.click();
+                avatarUploadInput.onchange = (e) => {
+                    const file = e.target.files[0]; if (!file) return;
+                    profileAvatar.classList.add('uploading'); loader.style.display = 'flex';
+                    const uploadTask = storage.ref(`avatars/${user.uid}/${file.name}`).put(file);
+                    uploadTask.on('state_changed', null, (error) => { showToast("خطأ في رفع الصورة: " + error.message); profileAvatar.classList.remove('uploading'); loader.style.display = 'none'; }, () => {
+                        uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                            db.collection('users').doc(user.uid).update({ avatarUrl: downloadURL }).then(() => { profileAvatar.classList.remove('uploading'); loader.style.display = 'none'; showToast("تم تحديث الصورة بنجاح!"); });
+                        });
+                    });
+                };
+                copyIdBtn.onclick = () => {
+                    const idToCopy = document.getElementById('user-id').textContent;
+                    if (idToCopy && idToCopy !== '...') {
+                         navigator.clipboard.writeText(idToCopy).then(() => { showToast('✅ تم نسخ المعرف بنجاح!'); }).catch(() => { showToast('❌ فشل النسخ!'); });
+                    }
+                };
+            }
+            
+            function setupTheme() {
+                const darkModeToggle = document.getElementById('dark-mode-toggle');
+                const applyTheme = (theme) => {
+                    const isDark = theme === 'dark';
+                    document.body.classList.toggle('dark-mode', isDark);
+                    if (darkModeToggle) darkModeToggle.checked = isDark;
+                };
+                const preferredTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                applyTheme(preferredTheme);
+                if (darkModeToggle) darkModeToggle.onchange = () => {
+                    const newTheme = darkModeToggle.checked ? 'dark' : 'light';
+                    localStorage.setItem('theme', newTheme);
+                    applyTheme(newTheme);
+                };
+            }
+            
+            function handlePromoPopup(userId) {
+                const modal = document.getElementById('promo-modal');
+                const copyBtn = document.getElementById('copy-promo-btn');
+                
+                modal.addEventListener('click', (e) => { if (e.target === modal) { modal.style.display = 'none'; } });
+
+                modal.style.display = 'flex';
+
+                const promoCodeToCopy = 'BROAM1';
+                copyBtn.onclick = () => {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(promoCodeToCopy)
+                            .then(() => showToast('✅ تم نسخ الكود بنجاح!'))
+                            .catch(err => {
+                                showToast('❌ فشل النسخ!');
+                                console.error('Async copy failed:', err);
+                            });
+                    } else {
+                        const textArea = document.createElement("textarea");
+                        textArea.value = promoCodeToCopy;
+                        textArea.style.position = "absolute";
+                        textArea.style.left = "-9999px";
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        try {
+                            document.execCommand('copy');
+                            showToast('✅ تم نسخ الكود بنجاح!');
+                        } catch (err) {
+                            showToast('❌ فشل النسخ!');
+                            console.error('Fallback copy failed:', err);
+                        }
+                        document.body.removeChild(textArea);
+                    }
+                };
+            }
+
+            function setupGiftModal(user) {
+                const coinsDisplay = document.querySelector('.coins-display'), giftModal = document.getElementById('gift-modal'), closeGiftBtn = document.getElementById('close-gift-btn'), claimGiftBtn = document.getElementById('claim-gift-btn'), giftMessage = document.getElementById('gift-message'), rewardMessage = document.getElementById('reward-message');
+                if (!coinsDisplay || !giftModal) return;
+                coinsDisplay.onclick = () => {
+                    if (!currentUserData) return;
+                    const lastClaimed = currentUserData.lastGiftClaimed ? currentUserData.lastGiftClaimed.toDate() : null;
+                    const now = new Date();
+                    if (lastClaimed && (now - lastClaimed) < 24 * 60 * 60 * 1000) {
+                        giftMessage.textContent = "لقد حصلت على هديتك اليوم. عد غداً!"; claimGiftBtn.textContent = "لا يمكن الحصول عليها الآن"; claimGiftBtn.disabled = true; rewardMessage.style.display = 'none'; giftMessage.style.display = 'block';
+                    } else {
+                        giftMessage.textContent = "اضغط على الزر للحصول على هديتك من النقاط!"; claimGiftBtn.textContent = "الحصول على الهدية"; claimGiftBtn.disabled = false; rewardMessage.style.display = 'none'; giftMessage.style.display = 'block';
+                    }
+                    giftModal.style.display = 'flex';
+                };
+                closeGiftBtn.onclick = () => giftModal.style.display = 'none';
+                claimGiftBtn.onclick = () => {
+                    claimGiftBtn.disabled = true;
+                    const rewardAmount = Math.floor(Math.random() * 100) + 1;
+                    const userRef = db.collection('users').doc(user.uid);
+                    userRef.update({ coins: firebase.firestore.FieldValue.increment(rewardAmount), lastGiftClaimed: firebase.firestore.FieldValue.serverTimestamp() })
+                        .then(() => {
+                            rewardMessage.innerHTML = `🎉 لقد حصلت على <strong>${rewardAmount}</strong> كوينز!`; rewardMessage.style.display = 'block'; giftMessage.style.display = 'none'; claimGiftBtn.textContent = "تم الحصول على الهدية"; showToast(`+${rewardAmount} كوينز!`);
+                        }).catch(error => { showToast("حدث خطأ، حاول مرة أخرى."); claimGiftBtn.disabled = false; });
+                };
+            }
+
+            function setupPremiumUnlockModal(user) {
+                const unlockModal = document.getElementById('premium-unlock-modal');
+                if (!unlockModal) return;
+
+                const confirmBtn = document.getElementById('confirm-premium-unlock-btn');
+                const cancelBtn = document.getElementById('cancel-premium-unlock-btn');
+                const coinsEl = document.getElementById('premium-modal-coins');
+                let predictionToUnlock = null;
+
+                document.querySelector('main').addEventListener('click', (e) => {
+                    const card = e.target.closest('.prediction-card.locked');
+                    if(card) {
+                        predictionToUnlock = card.dataset.id;
+                        coinsEl.textContent = currentUserData?.coins || 0;
+                        unlockModal.style.display = 'flex';
+                    }
+                });
+
+                cancelBtn.onclick = () => {
+                    unlockModal.style.display = 'none';
+                    predictionToUnlock = null;
+                };
+
+                confirmBtn.onclick = () => {
+                    if (!predictionToUnlock || !currentUserData) return;
+                    const cost = 600;
+                    if (currentUserData.coins < cost) {
+                        showToast("ليس لديك رصيد كافي!");
+                        return;
+                    }
+                    confirmBtn.disabled = true;
+                    confirmBtn.textContent = "جاري الشراء...";
+                    const userRef = db.collection('users').doc(user.uid);
+                    userRef.update({
+                        coins: firebase.firestore.FieldValue.increment(-cost),
+                        unlockedPredictions: firebase.firestore.FieldValue.arrayUnion(predictionToUnlock)
+                    }).then(() => {
+                        showToast("تم فتح التوقع بنجاح!");
+                        unlockModal.style.display = 'none';
+                        predictionToUnlock = null;
+                    }).catch(error => {
+                        showToast("حدث خطأ. حاول مرة أخرى.");
+                        console.error("Unlock failed: ", error);
+                    }).finally(() => {
+                        confirmBtn.disabled = false;
+                        confirmBtn.textContent = "شراء التوقع (600 كوينز)";
+                    });
+                };
+            }
+
+            function setupPlaceBetModal(user) {
+                const modal = document.getElementById('place-bet-modal');
+                const titleEl = document.getElementById('place-bet-title');
+                const choiceEl = document.getElementById('place-bet-choice');
+                const amountInput = document.getElementById('bet-amount');
+                const winningsEl = document.getElementById('potential-winnings');
+                const confirmBtn = document.getElementById('confirm-bet-btn');
+                const cancelBtn = document.getElementById('cancel-bet-btn');
+                
+                let currentBet = {};
+
+                document.getElementById('betting-list').addEventListener('click', e => {
+                    const option = e.target.closest('.bet-option');
+                    if (option && !option.classList.contains('placed')) {
+                        const card = option.closest('.betting-card');
+                        const predictionId = card.dataset.id;
+                        const prediction = window.cachedPredictions[predictionId];
+                        
+                        currentBet = {
+                            predictionId: predictionId,
+                            chosenOutcome: option.dataset.outcome,
+                            odds: parseFloat(option.dataset.odds),
+                        };
+
+                        titleEl.textContent = `${prediction.teamA.name} ضد ${prediction.teamB.name}`;
+                        choiceEl.textContent = `${option.querySelector('.outcome').textContent} @ ${currentBet.odds}`;
+                        amountInput.value = '';
+                        winningsEl.textContent = '0';
+                        modal.style.display = 'flex';
+                    } else if (option && option.classList.contains('placed')) {
+                        showToast("لقد راهنت على هذه المباراة بالفعل.");
+                    }
+                });
+
+                amountInput.addEventListener('input', () => {
+                    const amount = parseInt(amountInput.value) || 0;
+                    const potentialWinnings = Math.floor(amount * currentBet.odds);
+                    winningsEl.textContent = potentialWinnings;
+                });
+
+                cancelBtn.onclick = () => modal.style.display = 'none';
+
+                confirmBtn.onclick = () => {
+                    const amount = parseInt(amountInput.value);
+                    if (!amount || amount <= 0) { showToast("الرجاء إدخال مبلغ صحيح."); return; }
+                    if (currentUserData.coins < amount) { showToast("ليس لديك رصيد كافي!"); return; }
+
+                    confirmBtn.disabled = true;
+                    confirmBtn.textContent = 'جاري تأكيد الرهان...';
+
+                    const userRef = db.collection('users').doc(user.uid);
+                    db.runTransaction(transaction => {
+                        return transaction.get(userRef).then(userDoc => {
+                            if (!userDoc.exists) throw "User does not exist!";
+                            
+                            const newCoins = userDoc.data().coins - amount;
+                            if (newCoins < 0) throw "Insufficient funds!";
+
+                            const newPlacedBets = userDoc.data().placedBets || {};
+                            newPlacedBets[currentBet.predictionId] = { outcome: currentBet.chosenOutcome, status: 'pending' };
+
+                            transaction.update(userRef, { 
+                                coins: newCoins,
+                                placedBets: newPlacedBets
+                            });
+
+                            const betRef = db.collection('user_bets').doc();
+                            transaction.set(betRef, {
+                                userId: user.uid,
+                                predictionId: currentBet.predictionId,
+                                betAmount: amount,
+                                chosenOutcome: currentBet.chosenOutcome,
+                                odds: currentBet.odds,
+                                status: 'pending',
+                                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                        });
+                    }).then(() => {
+                        showToast('✅ تم وضع الرهان بنجاح!');
+                        modal.style.display = 'none';
+                    }).catch(err => {
+                        showToast('❌ حدث خطأ. حاول مرة أخرى.');
+                        console.error("Bet transaction failed: ", err);
+                    }).finally(() => {
+                        confirmBtn.disabled = false;
+                        confirmBtn.textContent = 'تأكيد الرهان';
+                    });
+                };
+            }
+
+            function renderBettingOpportunities(container, predictions, emptyTitle, emptyMessage) {
+                if (!container) return;
+                if (!predictions.length) { renderEmptyState(container, emptyTitle, emptyMessage); return; }
+                container.innerHTML = predictions.map((p, index) => createBettingCardHTML(p, index)).join('');
+            }
+            
+            function createBettingCardHTML(p, index) {
+                const userBet = currentUserData?.placedBets?.[p.id];
+                const formatDate = (timestamp) => timestamp ? timestamp.toDate().toLocaleDateString('ar-EG', { weekday: 'long', hour: '2-digit', minute: '2-digit' }) : '';
+                return `
+                <div class="betting-card" style="animation-delay: ${index * 100}ms" data-id="${p.id}">
+                    <div class="betting-card-header">
+                        <span>${p.league || 'مباراة ودية'}</span>
+                        <span>${formatDate(p.date)}</span>
+                    </div>
+                    <div class="betting-card-main">
+                        <div class="bet-team">
+                            <img src="${p.teamA.logo}" alt="${p.teamA.name}">
+                            <span>${p.teamA.name}</span>
+                        </div>
+                        <span class="bet-vs">VS</span>
+                        <div class="bet-team">
+                            <img src="${p.teamB.logo}" alt="${p.teamB.name}">
+                            <span>${p.teamB.name}</span>
+                        </div>
+                    </div>
+                    <div class="betting-card-footer">
+                        <div class="bet-option ${userBet?.outcome === 'teamA_win' ? 'placed' : ''}" data-outcome="teamA_win" data-odds="${p.odds.teamA}">
+                            <div class="outcome">فوز الفريق 1</div>
+                            <div class="odds">${p.odds.teamA.toFixed(2)}</div>
+                        </div>
+                        <div class="bet-option ${userBet?.outcome === 'draw' ? 'placed' : ''}" data-outcome="draw" data-odds="${p.odds.draw}">
+                            <div class="outcome">تعادل</div>
+                            <div class="odds">${p.odds.draw.toFixed(2)}</div>
+                        </div>
+                        <div class="bet-option ${userBet?.outcome === 'teamB_win' ? 'placed' : ''}" data-outcome="teamB_win" data-odds="${p.odds.teamB}">
+                            <div class="outcome">فوز الفريق 2</div>
+                            <div class="odds">${p.odds.teamB.toFixed(2)}</div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        });
+    </script>
+</body>
+</html>
